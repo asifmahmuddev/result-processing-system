@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="root" prefWidth="620.0" styleClass="form-screen" xmlns="http://javafx.com/javafx/8.0.271" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.result.ui.CourseFormController">
+    <children>
+        <Label fx:id="titleLabel" styleClass="screen-title" />
+        <GridPane styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints minWidth="170.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label text="Course:" />
+                <ComboBox fx:id="catalogChoice" maxWidth="1.7976931348623157E308" promptText="Choose a course from the catalog" GridPane.columnIndex="1" />
+                <Label text="Credits:" GridPane.rowIndex="1" />
+                <Label fx:id="creditLabel" styleClass="summary-value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Section:" GridPane.rowIndex="2" />
+                <TextField fx:id="sectionField" maxWidth="90.0" promptText="1 to 99" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Semester:" GridPane.rowIndex="3" />
+                <HBox styleClass="form-row" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <children>
+                        <ComboBox fx:id="termChoice" prefWidth="120.0" promptText="Term" />
+                        <TextField fx:id="yearField" prefWidth="80.0" promptText="Year" />
+                    </children>
+                </HBox>
+            </children>
+        </GridPane>
+        <Label styleClass="section-title" text="Mark Scheme" />
+        <GridPane styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints minWidth="170.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label text="Quizzes:" />
+                <HBox styleClass="form-row" GridPane.columnIndex="1">
+                    <children>
+                        <TextField fx:id="quizCountField" prefWidth="90.0" />
+                        <Label styleClass="muted-text" text="0 for no quizzes" />
+                    </children>
+                </HBox>
+                <Label text="Average of the best:" GridPane.rowIndex="1" />
+                <HBox styleClass="form-row" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <TextField fx:id="countedQuizCountField" prefWidth="90.0" />
+                        <Label styleClass="muted-text" text="quizzes" />
+                    </children>
+                </HBox>
+                <Label text="Each quiz out of:" GridPane.rowIndex="2" />
+                <TextField fx:id="quizMaximumField" maxWidth="90.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Mid Term I out of:" GridPane.rowIndex="3" />
+                <HBox styleClass="form-row" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <children>
+                        <TextField fx:id="midTerm1MaximumField" prefWidth="90.0" />
+                        <Label fx:id="theoryNoteLabel" styleClass="muted-text" />
+                    </children>
+                </HBox>
+                <Label text="Mid Term II out of:" GridPane.rowIndex="4" />
+                <HBox styleClass="form-row" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                    <children>
+                        <TextField fx:id="midTerm2MaximumField" prefWidth="90.0" />
+                        <Label styleClass="muted-text" text="0 for one mid term only" />
+                    </children>
+                </HBox>
+                <Label text="Final out of:" GridPane.rowIndex="5" />
+                <TextField fx:id="finalMaximumField" maxWidth="90.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                <Label text="Lab out of:" GridPane.rowIndex="6" />
+                <HBox styleClass="form-row" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                    <children>
+                        <TextField fx:id="labMaximumField" prefWidth="90.0" />
+                        <Label fx:id="labNoteLabel" styleClass="muted-text" />
+                    </children>
+                </HBox>
+                <Label text="Extra (bonus) up to:" GridPane.rowIndex="7" />
+                <HBox styleClass="form-row" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                    <children>
+                        <TextField fx:id="extraMaximumField" prefWidth="90.0" />
+                        <Label styleClass="muted-text" text="0 for no extra marks" />
+                    </children>
+                </HBox>
+            </children>
+        </GridPane>
+        <Label fx:id="maximumTotalLabel" minHeight="-Infinity" wrapText="true" />
+        <Label fx:id="messageLabel" minHeight="36.0" styleClass="error-text" wrapText="true" />
+        <HBox styleClass="button-bar">
+            <children>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button cancelButton="true" onAction="#closeWindow" text="Cancel" />
+                <Button fx:id="saveButton" defaultButton="true" onAction="#save" text="Save" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

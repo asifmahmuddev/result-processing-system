@@ -1,0 +1,114 @@
+.root {
+    -fx-font-size: 13px;
+}
+
+.form-screen {
+    -fx-padding: 24 28 20 28;
+    -fx-spacing: 12;
+}
+
+.login-screen {
+    -fx-padding: 36 40 28 40;
+    -fx-spacing: 14;
+}
+
+.form-sections {
+    -fx-spacing: 10;
+}
+
+.window-content {
+    -fx-padding: 16 20 16 20;
+    -fx-spacing: 10;
+}
+
+.content {
+    -fx-padding: 10 16 8 16;
+    -fx-spacing: 8;
+}
+
+.results-layout {
+    -fx-spacing: 14;
+}
+
+.results-column {
+    -fx-spacing: 8;
+}
+
+.app-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+.screen-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.form-grid {
+    -fx-hgap: 12;
+    -fx-vgap: 10;
+}
+
+.summary-grid {
+    -fx-hgap: 12;
+    -fx-vgap: 6;
+}
+
+.summary-value {
+    -fx-font-weight: bold;
+}
+
+.button-bar,
+.form-row,
+.section-header {
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.section-header {
+    -fx-padding: 6 0 0 0;
+}
+
+.header-bar {
+    -fx-padding: 10 16 2 16;
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.status-bar {
+    -fx-padding: 4 16 5 16;
+    -fx-background-color: #f1f3f4;
+    -fx-border-color: #dadce0;
+    -fx-border-width: 1 0 0 0;
+}
+
+.error-text {
+    -fx-text-fill: #b3261e;
+}
+
+.muted-text {
+    -fx-text-fill: #5f6368;
+}
+
+.table-cell.centered {
+    -fx-alignment: center;
+}
+
+.table-cell.calculated {
+    -fx-font-weight: bold;
+}
+
+.column-header .label {
+    -fx-font-size: 12px;
+    -fx-text-alignment: center;
+}
+
+.chart-bar {
+    -fx-bar-fill: #3c6e9f;
+}

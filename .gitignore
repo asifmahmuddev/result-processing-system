@@ -1,0 +1,24 @@
+# Defines which files and directories Git ignores or does not ignore.
+
+# ----- Build artifacts -----
+/build/
+/dist/
+
+# ----- Libraries -----
+/lib/
+
+# ----- Runtime data -----
+/data/results.db
+/data/results.db-journal
+/data/exports/
+
+# ----- NetBeans local files -----
+/nbproject/private/
+
+# ----- OS-generated files -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Note: nbproject/ is tracked intentionally, except private/; it defines how NetBeans builds the project.
+# Note: data/results-sample.db is tracked intentionally as sample data.

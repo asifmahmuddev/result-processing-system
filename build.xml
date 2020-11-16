@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="result-processing-system" default="jar" basedir=".">
+    <description>Builds, runs, debugs, and tests the Result Processing System.</description>
+
+    <property file="nbproject/project.properties"/>
+
+    <path id="compile.classpath">
+        <pathelement location="${sqlite.jdbc.jar}"/>
+    </path>
+    <path id="run.classpath">
+        <pathelement location="${build.classes.dir}"/>
+        <path refid="compile.classpath"/>
+    </path>
+    <path id="test.compile.classpath">
+        <path refid="run.classpath"/>
+        <pathelement location="${junit.jar}"/>
+        <pathelement location="${hamcrest.jar}"/>
+    </path>
+    <path id="test.run.classpath">
+        <path refid="test.compile.classpath"/>
+        <pathelement location="${build.test.classes.dir}"/>
+    </path>
+
+    <macrodef name="download-library">
+        <attribute name="file"/>
+        <attribute name="url"/>
+        <attribute name="sha1"/>
+        <sequential>
+            <local name="library.directory"/>
+            <local name="library.verified"/>
+            <dirname property="library.directory" file="@{file}"/>
+            <mkdir dir="${library.directory}"/>
+            <get src="@{url}" dest="@{file}" skipexisting="true"/>
+            <checksum file="@{file}" algorithm="SHA-1" property="@{sha1}" verifyproperty="library.verified"/>
+            <fail message="@{file} does not match the SHA-1 checksum @{sha1}. Delete it and build again.">
+                <condition>
+                    <isfalse value="${library.verified}"/>
+                </condition>
+            </fail>
+        </sequential>
+    </macrodef>
+
+    <!-- Fails only after every test has run, so that all failures are reported. -->
+    <macrodef name="run-tests">
+        <element name="tests" implicit="true"/>
+        <sequential>
+            <local name="tests.failed"/>
+            <junit fork="true" forkmode="once" dir="${basedir}" showoutput="true" failureproperty="tests.failed" errorproperty="tests.failed">
+                <classpath refid="test.run.classpath"/>
+                <formatter type="brief" usefile="false"/>
+                <tests/>
+            </junit>
+            <fail if="tests.failed" message="Some tests failed; see the output above."/>
+        </sequential>
+    </macrodef>
+
+    <target name="-download-libraries">
+        <download-library file="${sqlite.jdbc.jar}" url="${sqlite.jdbc.url}" sha1="${sqlite.jdbc.sha1}"/>
+    </target>
+
+    <target name="-download-test-libraries">
+        <download-library file="${junit.jar}" url="${junit.url}" sha1="${junit.sha1}"/>
+        <download-library file="${hamcrest.jar}" url="${hamcrest.url}" sha1="${hamcrest.sha1}"/>
+    </target>
+
+    <target name="compile" depends="-download-libraries" description="Compiles the application into build/classes.">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" classpathref="compile.classpath" source="${source.level}" target="${source.level}"
+            encoding="${source.encoding}" debug="true" includeantruntime="false"/>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="**/*.java"/>
+        </copy>
+    </target>
+
+    <target name="jar" depends="compile" description="Packages the application as dist/result-processing-system.jar, with the SQLite driver in dist/lib.">
+        <copy file="${sqlite.jdbc.jar}" todir="${dist.lib.dir}"/>
+        <manifestclasspath property="jar.class.path" jarfile="${dist.jar}">
+            <classpath>
+                <fileset dir="${dist.lib.dir}" includes="*.jar"/>
+            </classpath>
+        </manifestclasspath>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+                <attribute name="Class-Path" value="${jar.class.path}"/>
+                <attribute name="Implementation-Title" value="${application.title}"/>
+                <attribute name="Implementation-Version" value="${application.version}"/>
+                <attribute name="Implementation-Vendor" value="${application.vendor}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="jar" description="Runs the jar from the project folder, so the database is data/results.db.">
+        <java jar="${dist.jar}" fork="true" dir="${basedir}" failonerror="true"/>
+    </target>
+
+    <target name="debug" depends="compile" description="Runs the application in the NetBeans debugger.">
+        <fail unless="netbeans.home" message="The debugger is part of NetBeans: open the project there and choose Debug > Debug Project."/>
+        <nbjpdastart addressproperty="jpda.address" name="${application.title}" transport="dt_socket">
+            <classpath refid="run.classpath"/>
+            <sourcepath path="${src.dir}"/>
+        </nbjpdastart>
+        <java classname="${main.class}" classpathref="run.classpath" fork="true" dir="${basedir}">
+            <jvmarg value="-agentlib:jdwp=transport=dt_socket,address=${jpda.address}"/>
+        </java>
+    </target>
+
+    <target name="-compile-tests" depends="compile,-download-test-libraries">
+        <mkdir dir="${build.test.classes.dir}"/>
+        <javac srcdir="${test.src.dir}" destdir="${build.test.classes.dir}" classpathref="test.compile.classpath" source="${source.level}"
+            target="${source.level}" encoding="${source.encoding}" debug="true" includeantruntime="false"/>
+    </target>
+
+    <target name="test" depends="-compile-tests" description="Runs every test class.">
+        <run-tests>
+            <batchtest>
+                <fileset dir="${test.src.dir}" includes="**/*Test.java"/>
+            </batchtest>
+        </run-tests>
+    </target>
+
+    <target name="test-single" depends="-compile-tests" description="Runs the test class named by test.class, such as com.result.AllTests.">
+        <fail unless="test.class" message="Name the test class with -Dtest.class, such as -Dtest.class=com.result.AllTests."/>
+        <run-tests>
+            <test name="${test.class}"/>
+        </run-tests>
+    </target>
+
+    <target name="clean" description="Deletes build/ and dist/.">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>

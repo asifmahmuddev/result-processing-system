@@ -1,0 +1,10 @@
+# Defines Git attributes applied to repository paths.
+
+# ----- Line endings -----
+* text=auto eol=lf
+
+# ----- Binary files -----
+*.class             binary
+*.jar               binary
+*.db                binary
+*.png               binary

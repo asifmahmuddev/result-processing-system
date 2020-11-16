@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="root" prefHeight="600.0" prefWidth="640.0" styleClass="window-content" xmlns="http://javafx.com/javafx/8.0.271"
+    xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.result.ui.CourseStatisticsController">
+    <children>
+        <Label styleClass="screen-title" text="Course Statistics" />
+        <Label fx:id="courseLabel" minHeight="-Infinity" styleClass="section-title" wrapText="true" />
+        <GridPane styleClass="summary-grid">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130.0" />
+                <ColumnConstraints minWidth="80.0" />
+                <ColumnConstraints minWidth="250.0" />
+                <ColumnConstraints minWidth="60.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Students:" />
+                <Label fx:id="studentsLabel" styleClass="summary-value" GridPane.columnIndex="1" />
+                <Label text="Passed (A+ to D, P, S):" GridPane.columnIndex="2" />
+                <Label fx:id="passedLabel" styleClass="summary-value" GridPane.columnIndex="3" />
+                <Label text="Average total:" GridPane.rowIndex="1" />
+                <Label fx:id="averageLabel" styleClass="summary-value" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Failed (F, U):" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <Label fx:id="failedLabel" styleClass="summary-value" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                <Label text="Highest total:" GridPane.rowIndex="2" />
+                <Label fx:id="highestLabel" styleClass="summary-value" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Incomplete, withdrawn, or retaken:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <Label fx:id="otherLabel" styleClass="summary-value" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                <Label text="Lowest total:" GridPane.rowIndex="3" />
+                <Label fx:id="lowestLabel" styleClass="summary-value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Pending:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                <Label fx:id="pendingLabel" styleClass="summary-value" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+            </children>
+        </GridPane>
+        <BarChart fx:id="gradeChart" animated="false" barGap="2.0" categoryGap="12.0" legendVisible="false" title="Grade Distribution"
+            VBox.vgrow="ALWAYS">
+            <xAxis>
+                <CategoryAxis fx:id="gradeAxis" label="Grade" side="BOTTOM" />
+            </xAxis>
+            <yAxis>
+                <NumberAxis fx:id="studentCountAxis" autoRanging="false" label="Students" lowerBound="0.0" minorTickVisible="false" side="LEFT"
+                    tickUnit="1.0" upperBound="1.0" />
+            </yAxis>
+        </BarChart>
+        <Label minHeight="-Infinity" styleClass="muted-text" wrapText="true"
+            text="Totals count only students whose marks are complete: every quiz and every part of the course's mark scheme except Extra." />
+        <HBox styleClass="button-bar">
+            <children>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button cancelButton="true" defaultButton="true" onAction="#closeWindow" text="Close" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
